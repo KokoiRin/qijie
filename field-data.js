@@ -172,6 +172,34 @@ window.fieldData = {
     "nymph": [
       "月色与飞蛾 · 请夜姝",
       "https://www.taptap.cn/moment/763365436950577251"
+    ],
+    "director": [
+      "《请神》导演访谈 · 日神与李贺",
+      "https://news.17173.com/content/12242026/093714856.shtml"
+    ],
+    "frames": [
+      "17173 · 宝历二年的开场",
+      "https://news.17173.com/content/12242026/101523905.shtml"
+    ],
+    "trial": [
+      "3DM · 四月线下试玩",
+      "https://www.3dmgame.com/original/3746101.html"
+    ],
+    "little": [
+      "二测 · 黄小仙自述",
+      "https://www.taptap.cn/moment/798239084790154587"
+    ],
+    "artsmarch": [
+      "百艺戏团 · 以技为兵",
+      "https://www.taptap.cn/moment/777855535096532332"
+    ],
+    "owlplay": [
+      "戏面鸮 · 园中小传",
+      "https://www.taptap.cn/moment/735467044190814573"
+    ],
+    "village": [
+      "公测报道 · 村社祭祀与主角身世",
+      "https://m.sohu.com/a/1118408579_470230"
     ]
   },
   "photos": {
@@ -522,6 +550,58 @@ window.fieldData = {
     "draw": [
       "abyss",
       "左下角系统公告 · 魂丹·戏面鸮"
+    ],
+    "incense": [
+      "director",
+      "《请神赴会》气氛图 · 灯下相伴"
+    ],
+    "guidehuang": [
+      "director",
+      "《请神赴会》气氛图 · 黄小仙"
+    ],
+    "rift": [
+      "director",
+      "《请神赴会》分镜设计 · 日神车裂主角"
+    ],
+    "sundeity": [
+      "director",
+      "《请神赴会》气氛图 · 神界的日神"
+    ],
+    "arrival": [
+      "director",
+      "《请神赴会》气氛图 · 众鬼现身"
+    ],
+    "throne": [
+      "memory",
+      "李西宁的记忆 · 王座"
+    ],
+    "fang": [
+      "memory",
+      "李西宁的记忆 · 蛛网深处"
+    ],
+    "masks": [
+      "memory",
+      "李西宁的记忆 · 面具环伺"
+    ],
+    "qingtext": [
+      "script",
+      "李清光小传 · 虎皮与长安米糕"
+    ],
+    "windtext": [
+      "wind",
+      "李风白小传 · 月侍的旧伤"
+    ],
+    "summons": [
+      "frames",
+      "《请神赴会》画面 · 摇铃请神"
+    ],
+    "tworealms": [
+      "frames",
+      "妖域 · 红白双月"
+    ],
+    "sungod": [
+      "frames",
+      "《请神赴会》画面 · 白发日神"
     ]
   },
   "maps": {
@@ -1953,7 +2033,7 @@ window.fieldData = {
       "晚唐再起厄乱。王室沿用汉时的名号重启百艺戏团，以妖类为祸为由围剿诡市。悬丝长老这具能拆合长臂的傀儡，就出自戏团。",
       "bailiff",
       "story-main",
-      "看主线与首领"
+      "读围城后的遭遇"
     ],
     [
       "gate",
@@ -1987,6 +2067,35 @@ window.fieldData = {
     ]
   ],
   "people": [
+    [
+      "寻魂路上的相遇",
+      [
+        [
+          "黄小仙",
+          "地府 · 想成神的黄鼠狼",
+          "钟阎王算出他成神的机缘在人间。他唤醒你，供香火让你续命，自己也盼着跟你修出点门道。",
+          "guidehuang",
+          "story",
+          "旧观初醒"
+        ],
+        [
+          "李清光和李西宁",
+          "罗浮山 · 图为师姐清光",
+          "清光在渡口替你解围。她要找的师妹叫李西宁，是唐朝公主，也是后来被蛊虫吞噬的丹蛛娘子。",
+          "qingtext",
+          "story-main",
+          "读师姐妹的往事"
+        ],
+        [
+          "李风白",
+          "叱罗乌士 · 月侍的徒弟",
+          "你只剩一魂，给你引路的他却有正厄两魂。诡市收留了他，他陪你闯进魔界的心魔幻境。",
+          "windtext",
+          "story-main",
+          "读无妄峰之行"
+        ]
+      ]
+    ],
     [
       "从诡市到泯月集",
       [
@@ -2072,6 +2181,8 @@ window.fieldData = {
     "deep",
     "theater",
     "ferry",
-    "nymph"
+    "nymph",
+    "qingtext",
+    "windtext"
   ]
 };

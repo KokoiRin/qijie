@@ -7,7 +7,7 @@
 ## 资料范围
 
 - 三测地图记录通冥河谷、叱罗诡市和诡相重垣共 22 处地名与标记。境界文字对应区域精怪，坐标表示截图内标注位置。另有[七幅风景](https://kokoirin.github.io/qijie/#places)。
-- [主线前三章](https://kokoirin.github.io/qijie/#story-main)与[影片](https://kokoirin.github.io/qijie/#story-film)默认收起详细情节，按三测预告和官方影片解读整理。
+- [剧情全剧透](https://kokoirin.github.io/qijie/#story)串起主角身世、诡市往事、[主线前三章](https://kokoirin.github.io/qijie/#story-main)和[李贺与日神](https://kokoirin.github.io/qijie/#story-film)。人物小传可放大阅读。早期试玩、三测主线前瞻和公测影片分开标明，未公开的结局留空。
 - 图鉴按公开名称和相同头像核对，含 35 条跨版本记录。[数值表](https://kokoirin.github.io/qijie/#values)列出 13 条截图样例。[出没与获取](https://kokoirin.github.io/qijie/#hunt)列出 8 条线索。不同分类有重叠。三测演示画面显示已解锁 62/75，公测总数有待核实。
 - 可下载 [化形表](data/forms.csv) 与 [地图标记表](data/maps.csv)，编码为 UTF-8，含来源和配图链接。
 
