@@ -29,9 +29,10 @@ function directory(){
  $('#filters').innerHTML=['',...groups].map((g,i)=>
   '<button data-filter="'+i+'" aria-pressed="'+(g===category)+'">'+(g||'全部 '+lessons.length)+'</button>'
  ).join('');
- let html='';
+ $('#featured').hidden=!!q;
+ let html=q&&!category?Field.search(q):'';
  if(q&&normalize($('#launchPage').textContent+'开服 公测 抢名 捏脸').includes(q)){
-  html='<a class="match" href="#launch">公测日程 · 查看选服抢名和开服规则 ›</a>';
+  html+='<a class="match" href="#launch">公测日程 · 查看选服抢名和开服规则 ›</a>';
  }
  const cards=groups.map((g,i)=>{
   const part=matches.filter(l=>l.group===g);
@@ -52,6 +53,7 @@ function article(){
  $('#entry').innerHTML='<h1>'+label+'</h1><p class="route">'+gate+'</p>'+
   (cur.change?'<p class="change"><strong>终测更新</strong> '+cur.change+'</p>':'')+
   '<dl>'+bits.map(([t,s])=>'<div><dt>'+t+'</dt><dd>'+s+'</dd></div>').join('')+'</dl>'+
+  Field.related(id)+
   '<section id="gallery" aria-label="游戏截图"></section>'+
   '<div class="sources"><strong>官方资料</strong>'+links+'</div>'+
   '<div class="related"><strong>'+group+'</strong>'+related.map(l=>'<a href="#'+l.id+'">'+l.label+'</a>').join('')+'</div>';
@@ -61,22 +63,25 @@ function render(){
  if($('#zoom').open)$('#zoom').close();
  const id=location.hash.slice(1), launch=id==='launch';
  cur=byId.get(id);
- const home=!launch&&!cur;
+ const extra=!launch&&!cur&&Field.route(id);
+ const home=!launch&&!cur&&!extra;
  $('#home').hidden=!home;
- $('#detail').hidden=home;
+ $('#detail').hidden=home||!!extra;
+ $('#library').hidden=!extra;
  $('#launchPage').hidden=!launch;
  $('#entry').hidden=!cur;
- document.title=(home?'全部功能指引':launch?'公测日程':cur.label)+' · 七界梦谭';
+ document.title=(home?'全部功能指引':launch?'公测日程':extra?extra.title:cur.label)+' · 七界梦谭';
  document.querySelectorAll('nav a').forEach(a=>{
-  if(a.hash===(home?'#all':location.hash))a.setAttribute('aria-current','page');
+  if(a.hash===(home?'#all':extra?'#'+extra.nav:location.hash))a.setAttribute('aria-current','page');
   else a.removeAttribute('aria-current');
  });
  if(home)directory();
+ else if(extra)Field.render(extra);
  else {
   $('#version').textContent=launch?'官方公告 · 2026.12.29':cur.group+'  /  三测资料 · 公测前参考';
   if(cur)article();
  }
- window.scrollTo(0,home?savedY:0);
+ window.scrollTo(0,home?savedY:extra?.scroll||0);
 }
 function gallery(index){
  picIndex=index;
@@ -105,13 +110,25 @@ function highlight(name){
 }
 function zoom(){
  const [img,title]=cur.pics[picIndex];
- $('#big').src=url(img);$('#big').alt=title;$('#subtitle').textContent=title;
- $('#zoom').classList.remove('wide');$('#scale').textContent='放大';$('#zoom').showModal();
+ showLarge(url(img),title);
 }
-function scale(){
+function showLarge(src,title,tall=false){
+ $('#zoom').classList.toggle('tall',tall);
+ $('#big').src=src;$('#big').alt=title;$('#subtitle').textContent=title;
+ $('#zoom').classList.remove('wide');$('#scale').textContent='放大';$('#zoom').showModal();
+ $('.full').scrollTo(0,0);
+}
+function scale(e){
+ const img=$('#big'),stage=$('.full');
+ const bounds=img.getBoundingClientRect();
+ const atPoint=e?.currentTarget===img&&bounds.width>0&&bounds.height>0;
+ const x=atPoint?(e.clientX-bounds.left)/bounds.width:0.5;
+ const y=atPoint?(e.clientY-bounds.top)/bounds.height:0.5;
  const wide=$('#zoom').classList.toggle('wide');
  $('#scale').textContent=wide?'适应屏幕':'放大';
- $('.full').scrollTo(0,0);
+ // 触摸屏放大后，保留手指指向的地名或说明文字。
+ if(atPoint)stage.scrollTo(x*img.width-stage.clientWidth/2,y*img.height-stage.clientHeight/2);
+ else stage.scrollTo(0,0);
 }
 
 $('#find').oninput=()=>{category='';directory()};
@@ -122,6 +139,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a,dialog');
  if(b?.tagName==='A'&&b.getAttribute('href').startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
   if(!$('#home').hidden)savedY=window.scrollY;
+  Field.beforeLink(b);
   if(b.hash==='#all'&&!b.classList.contains('return')){
    category='';savedY=0;$('#find').value='';
   }
@@ -138,6 +156,7 @@ document.addEventListener('click',e=>{
  if(e.target.matches('dialog'))e.target.close();
  if(b?.id==='enlarge'||e.target.matches('.art img'))zoom();
 });
+Field.init(showLarge);
 history.scrollRestoration='manual';
 window.addEventListener('hashchange',render);
 render();

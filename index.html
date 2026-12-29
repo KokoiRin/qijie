@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>七界梦谭 · 全部功能指引</title>
-<meta name="description" content="查七界梦谭公测日程、主菜单、流派、组队副本、装备和探索。三测官方图文按功能整理，附入口和来源。">
-<link rel="stylesheet" href="./atlas.css?v=20261229">
-<script defer src="./system-data.js?v=20261229"></script>
-<script defer src="./atlas.js?v=20261229"></script>
+<meta name="description" content="七界梦谭世界地图、剧情与化形图鉴。查看通冥河谷精怪境界、叱罗诡市、技能数值和获取线索，按图查找游戏功能和副本。">
+<link rel="stylesheet" href="./atlas.css?v=20261229b">
+<link rel="stylesheet" href="./field.css?v=20261229b">
+<script defer src="./system-data.js?v=20261229b"></script>
+<script defer src="./field-data.js?v=20261229b"></script>
+<script defer src="./field.js?v=20261229b"></script>
+<script defer src="./atlas.js?v=20261229b"></script>
 </head>
 <body>
 <header><div class="wrap head">
 <a class="brand" href="#all" aria-label="七界梦谭资料站首页"><svg viewBox="0 0 52 52" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="26" cy="26" r="22"/><path d="M4 31 16 19l10 14 7-9 14 10M10 38l14-25 16 27M5 33q12 6 22 5t18-4M18 42h15"/><circle cx="34" cy="14" r="4" fill="currentColor" stroke="none"/></svg>七界梦谭<span>资料站</span></a>
 <nav aria-label="功能导航">
-<a href="#all">全部功能</a><a href="#menu">主菜单图解</a><a href="#launch">公测日程</a>
+<a href="#all">全部功能</a><a href="#world">世界地图</a><a href="#story">故事剧情</a><a href="#forms">化形图鉴</a><a href="#launch">公测日程</a>
 </nav></div></header>
 <main>
 <div id="home">
@@ -22,9 +25,9 @@
 <h1>全部功能指引</h1>
 <div class="search">
 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" id="find" aria-label="搜索功能、玩法、材料或按键" placeholder="搜功能、玩法、材料或按键" autocomplete="off">
+<input type="search" id="find" aria-label="搜索功能、地名、化形、材料或按键" placeholder="搜功能、地名、化形、材料或按键" autocomplete="off">
 </div>
-<div class="quick">常用<a href="#school">司契</a><a href="#dungeon">组队副本</a><a href="#forge">装备继承</a><a href="#training">材料查询</a></div>
+<div class="quick"><a href="#menu">主菜单</a><a href="#school">司契</a><a href="#dungeon">组队副本</a><a href="#forge">装备继承</a><a href="#training">材料查询</a></div>
 </div>
 </section>
 <div class="wrap">
@@ -34,6 +37,7 @@
 <span><b>1.8</b>全平台公测</span><span><b>1.9 10:00</b>预留昵称释放</span>
 <em>查看规则 ›</em>
 </a>
+<div id="featured" aria-label="图文专题"></div>
 <div class="toolbar row"><div id="filters" role="group" aria-label="功能分类"></div><small>三测资料 · 电脑键位</small></div>
 <div id="results" aria-live="polite"></div>
 <noscript>请启用 JavaScript 查看图文目录。<a href="./atlas/notice.jpg">查看抢名公告原图</a></noscript>
@@ -64,6 +68,7 @@
 <a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/884377484596872846?group_id=750070">12.22 公测定档 ↗</a></div>
 </article>
 </div>
+<div id="library" class="wrap" hidden></div>
 </main>
 <footer><div class="wrap row"><span>七界梦谭 · 非官方资料站　更新于 2026.12.29</span><a href="#all" class="return">全部功能 ↑</a></div></footer>
 <dialog id="zoom" aria-label="查看大图"><div class="row"><span id="subtitle"></span><button id="scale">放大</button><button class="close" id="exit" aria-label="关闭大图">×</button></div><div class="full"><img id="big" alt=""></div></dialog>
