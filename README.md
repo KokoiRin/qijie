@@ -22,3 +22,9 @@
 ## 运行
 
 在仓库根目录执行 `python3 -m http.server 3000 --bind 127.0.0.1` 后打开 http://127.0.0.1:3000/ 。纯静态站点，GitHub Pages 从 gh-pages 分支根目录发布，保留 .nojekyll 和相对路径。
+
+## 返回时恢复阅读位置
+
+每次访问都在 `history.state.qijie` 中保存独立编号和目录、图鉴的来源编号。切换页面时，`atlas.js` 用离开页面的编号把位置和当前选择写入标签页的 `sessionStorage`。浏览器禁止存储时就用内存，刷新后不保留。新开链接从头读，后退和前进先恢复筛选、配图与展开状态，再滚动到原位。地图编号、人物节点等局部切换保留原有定位行为。
+
+运行 `python3 scripts/check-navigation.py` 可在本地检查手机和桌面宽度下的跳转、刷新、筛选与图片加载。测试需要 Python 的 Playwright 包及 Chromium，也可通过 `BROWSER=firefox` 或 `BROWSER=webkit` 切换已安装的 Playwright 浏览器。网站运行本身不需要这些依赖。

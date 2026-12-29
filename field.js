@@ -56,7 +56,7 @@ const Field=(()=>{
   return `<div class="folio-banner" style="--view:url(${picture(key)})"><div><small>${eyebrow}</small><h1>${title}</h1><p>${tagline}</p></div>${zoomLink(key,'看图')}</div>`;
  }
  function route(id){
-  let page=id, extra={}, scroll=0;
+  let page=id, extra={};
   const map=/^map-(valley|town|risk)-([1-9]|10)$/.exec(id);
   if(map&&maps[map[1]].points[map[2]-1]){
    page='world'; extra={map:map[1],point:Number(map[2])-1};
@@ -74,8 +74,7 @@ const Field=(()=>{
    if(!b)return null;
    return {page:'beast',nav:'forms',title:b.name+' · 化形图鉴',b};
   }else if(!Object.hasOwn(pages,page))return null;
-  if(page==='forms')scroll=roster.y;
-  return {page,nav:pages[page][1],title:extra.caption||pages[page][0],scroll,...extra};
+  return {page,nav:pages[page][1],title:extra.caption||pages[page][0],...extra};
  }
  const tabs=info=>`<div class="folio-tabs" aria-label="${pages[info.nav][0]}分类">${navLinks[info.nav].map(([id,name])=>
   `<a href="#${id}" ${id===info.page||id==='forms'&&info.page==='beast'?'aria-current="page"':''}>${name}</a>`).join('')}</div>`;
@@ -321,7 +320,8 @@ const Field=(()=>{
 
 
  // 旧版截图只说明该版本里展示的配置，不能据头像推断变身或获取途径。
- const roster={q:'',role:'',area:'',kind:'',y:0};
+ const defaults={q:'',role:'',area:'',kind:''};
+ const roster={...defaults};
  const morphText={'可':'可变身','否':'不可变身','幻阵':'幻阵可选'};
  const aliases={moonward:'叱罗斫辛 月侍 旧晖重明',mantis:'赤络乌沼 赤云岭 沉绡洞 螳螂',tushan:'九尾狐',black:'咒术',turtle:'暴击 减伤'};
  const areas=['地面','空战'],roles=['输出','承伤','辅助'];
@@ -369,7 +369,7 @@ const Field=(()=>{
   lib().querySelectorAll('[data-kind]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.kind===roster.kind)));
  }
  function clearRoster(){
-  Object.assign(roster,{q:'',kind:'',role:'',area:'',y:0});
+  Object.assign(roster,defaults);
   if(!$('#beast-find'))return;
   $('#beast-find').value='';
   lib().querySelectorAll('[data-select]').forEach(field=>field.value='');
@@ -544,31 +544,33 @@ const Field=(()=>{
   const results=block('地图与专题',pages)+block('化形图鉴',hits.map(b=>['beast-'+b.id,b.name]));
   return results?`<div class="search-panel">${results}</div>`:'';
  }
- let pinnedY=null;
- function beforeLink(a){
-  if($('#beast-find')&&!lib().hidden)roster.y=window.scrollY;
-  if(a.closest('nav')&&a.hash==='#forms')clearRoster();
-  if(a.closest('.map-image,.where,.thumbs,.node')){
-   pinnedY=a.closest('.where')&&window.innerWidth<=940 ? $('.map-box').getBoundingClientRect().top+window.scrollY-12 : window.scrollY;
-  }
+ function snapshot(){
+  if($('#beast-find'))return {roster:{...roster},open:$('.footnote').open};
+  if($('.values'))return {era};
+  const shot=$('[data-evidence][aria-pressed=true]');
+  return shot?{evidence:shot.dataset.evidence}:{};
  }
- function render(info){
+ // 地图和人物图的局部切换保持现场，历史返回则由路由统一处理。
+ function linkPosition(a){
+  if(a.closest('.where')&&window.innerWidth<=940)return $('.map-box').getBoundingClientRect().top+window.scrollY-12;
+  if(a.closest('.map-image,.where,.thumbs,.node'))return window.scrollY;
+  return 0;
+ }
+ function render(info,saved={}){
+  if(info.page==='forms')Object.assign(roster,defaults,saved.roster);
   const view={world:mapPage,places,story,people:relations,'story-main':mainStory,'story-film':filmStory,
    forms,beast,values,morph,hunt,builds}[info.page];
   const back=['all','全部功能'];
   lib().innerHTML=`<div class="page-bar"><a href="#${back[0]}" class="return">‹ ${back[1]}</a>${tabs(info)}</div>${view(info)}`;
   if(info.page==='forms'){
+   $('.footnote').open=!!saved.open;
    $('#beast-find').value=roster.q;
    $('#beast-find').oninput=e=>{roster.q=e.target.value;updateRoster()};
    lib().querySelectorAll('[data-select]').forEach(field=>field.onchange=()=>{roster[field.dataset.select]=field.value;updateRoster()});
    updateRoster();
   }
-  if(info.page==='beast')showEvidence(info.b.pics[0]);
-  if(info.page==='values')changeEra(era);
-  if(pinnedY!==null){
-   info.scroll=pinnedY;
-   pinnedY=null;
-  }
+  if(info.page==='beast')showEvidence(info.b.pics.includes(saved.evidence)?saved.evidence:info.b.pics[0]);
+  if(info.page==='values')changeEra(eras.includes(saved.era)?saved.era:era);
  }
  function init(showLarge){
   document.getElementById('featured').innerHTML=featured();
@@ -583,5 +585,5 @@ const Field=(()=>{
    if(clear!==undefined)clearRoster();
   });
  }
- return {init,related,route,beforeLink,render,search};
+ return {init,related,route,linkPosition,snapshot,render,search};
 })();
