@@ -1,45 +1,86 @@
 'use strict';
 const {lessons,refs,menus,hud}=window.atlasData;
-const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
-const byId=Object.fromEntries(lessons.map(l=>[l.id,l]));
+const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0'), url=p=>'./atlas/'+p+'.jpg';
 const groups=[...new Set(lessons.map(l=>l.group))];
-const num=l=>pad(lessons.indexOf(l)+1);
-const url=p=>'./atlas/'+p+'.jpg';
-const aliases={realm:'升级 等级 经验 卡级 修为',school:'职业 门派 金色 远程 奶妈',form:'宠物 召唤 变身 奶妈',capture:'宠物 捉妖',soul:'天赋 加点',gear:'武器 防具 首饰',dungeon:'组队 副本 新手本 日常本',solo:'单刷 独狼 爬塔',guild:'公会 帮派',pvp:'打架 pk',fight:'连招 键位 快捷键',market:'商店 货币',stats:'面板 属性 伤害公式 暴击',menu:menus.map(m=>m[0]).join(' '),conflict:'红区 野外pk 被杀'};
-const searchable=l=>[l.group,l.title,l.label,l.gate,l.lead,l.tip,...l.bits.flat(),aliases[l.id]].join(' ').toLowerCase();
-let cur,picIndex,active;
-function directory(){
- const q=$('#find').value.trim().toLowerCase();
- const found=lessons.filter(l=>searchable(l).includes(q));
- $('#groups').innerHTML=groups.map((g,i)=>{
-  const rows=found.filter(l=>l.group===g);
-  if(!rows.length)return '';
-  return '<details '+(q||g===cur.group?'open':'')+'><summary><span class="vol">卷'+'一二三四五六'[i]+'</span>'+g+'<i></i></summary>'+
-  rows.map(l=>'<a '+(cur===l?'aria-current="page"':'')+' href="#'+l.id+'"><small>'+num(l)+'</small>'+l.label+'</a>').join('')+'</details>';
- }).join('')||'<p class="empty">没有找到相关内容，试试「装备」「单刷」或「职业」。</p>';
- $('#toc .count').textContent=q?'找到 '+found.length+' 讲':'共 30 讲';
+const byId=new Map(lessons.map(l=>[l.id,l]));
+const aliases={
+ start:'按键 快捷键 导航',menu:'按键 快捷键 功能入口',school:'转职 职业 金色 远程 输出 pve pvp 阴阳扣',
+ fight:'按键 操作 快捷键 键位',form:'治疗 奶妈 坦克 变身',capture:'抓宠 宠物',
+ dungeon:'pve 日常本 普通本 4人 四人 金装',hard:'pve 高难本 四人 4人 周本',
+ solo:'pve 单刷 单人本',race:'pve 单刷 排行',ticket:'pve 单刷 单人本',raid:'pve 多人 野外首领 20人',
+ gear:'金装 词条',forge:'换装 洗练 词条',stats:'暴击 pve pvp 增伤',arts:'pvp',market:'交易 货币 商城',
+ realm:'等级 经验',luck:'刷新时间',guild:'公会',games:'小游戏 货币',social:'游行',wardrobe:'时装 外观'
+};
+const normalize=s=>s.toLowerCase().replace(/\s+/g,'');
+const index=new Map(lessons.map(l=>[l.id,normalize([
+ l.label,l.tag,l.group,l.gate,...l.bits.flat(),l.change||'',aliases[l.id]||'',l.group==='竞技与混战'?'pvp':'',
+ ...menus.concat(hud).filter(s=>s[3]===l.id).flatMap(s=>s.slice(0,2))
+].join(' '))]));
+let cur,picIndex,active,category='',savedY=0;
+function link(id){
+ return '<a href="#'+id+'">查看'+byId.get(id).label+' ›</a>';
 }
-function link(id){return '<a href="#'+id+'">'+byId[id].label+' <span>↗</span></a>'}
-function step(i){
- const l=lessons[i],next=lessons[i+1],prev=lessons[i-1];
- const chapter='卷'+'一二三四五六'[groups.indexOf(l.group)]+'　'+l.group;
- const stamp='<span class="tag '+(['conflict','pvp','ticket'].includes(l.id)?'warn':'')+'">'+l.tag+'</span>';
- return '<div class="row chapter"><span>'+chapter+'　/　第 '+num(l)+' 讲</span>'+stamp+
- '<div class="arrows">'+(prev?'<a href="#'+prev.id+'" aria-label="上一讲" title="'+prev.label+'">←</a>':'')+(next?'<a href="#'+next.id+'" title="'+next.label+'">下一讲 →</a>':'<a href="#start">回到第一讲</a>')+'</div></div>'+
- '<h2 tabindex="-1">'+l.title+'</h2><p class="lead">'+l.lead+'</p>'+
- '<div class="place"><span>◇</span> '+l.gate+'</div>'+
- '<div id="gallery"></div>'+
- '<div class="notes">'+l.bits.map(([t,v],j)=>'<section><h3><span>'+pad(j+1)+'</span>'+t+'</h3><p>'+v+'</p></section>').join('')+'</div>'+
- '<section class="advice"><h3>上手建议</h3><p>'+l.tip+'</p></section>'+
- '<div class="more"><b>接着看</b>'+l.related.map(link).join('')+'<a class="deep" href="'+l.deep+'">'+l.action+' ↗</a></div>'+
- '<details class="refs"><summary>资料与图源　·　'+l.ref.length+' 条</summary><p>以三测公开指南为主，补充早期说明和 12 月消息。练习顺序与优先级是本站建议，数值、奖励和入口可能调整。</p>'+
- l.ref.map(k=>{const [date,kind,name,href]=refs[k];return '<a target="_blank" rel="noopener noreferrer" href="'+href+'"><span>'+date+' · '+kind+'</span> '+name+' ↗</a>'}).join('')+'</details>'+
- '<nav class="step" aria-label="顺序阅读">'+(prev?'<a href="#'+prev.id+'"><small>← 上一讲</small>'+prev.label+'</a>':'<a href="#school"><small>快速跳转</small>选择流派 ↗</a>')+
- (next?'<a href="#'+next.id+'"><small>下一讲 '+num(next)+' →</small>'+next.label+'</a>':'<a href="#start"><small>重新查阅</small>回到第一讲 ↑</a>')+'</nav>';
+function row(l){
+ return '<a class="item" href="#'+l.id+'"><span>'+l.label+'</span><small>'+l.tag+'</small></a>';
+}
+function directory(){
+ const q=normalize($('#find').value);
+ const matches=lessons.filter(l=>(!category||l.group===category)&&index.get(l.id).includes(q));
+ $('#filters').innerHTML=['',...groups].map((g,i)=>
+  '<button data-filter="'+i+'" aria-pressed="'+(g===category)+'">'+(g||'全部 '+lessons.length)+'</button>'
+ ).join('');
+ let html='';
+ if(q&&normalize($('#launchPage').textContent+'开服 公测 抢名 捏脸').includes(q)){
+  html='<a class="match" href="#launch">公测日程 · 查看选服抢名和开服规则 ›</a>';
+ }
+ const cards=groups.map((g,i)=>{
+  const part=matches.filter(l=>l.group===g);
+  if(!part.length)return '';
+  const art=['tips1','other6','other11','lv4','other2','event3','cross3'][i];
+  return '<section class="card" style="--art:url('+url(art)+')"><h2><i>'+pad(i+1)+'</i>'+g+'</h2>'+part.map(row).join('')+'</section>';
+ }).filter(Boolean);
+ if(cards.length)html+='<div class="cards '+(cards.length===1?'single':'')+'">'+cards.join('')+'</div>';
+ $('#results').innerHTML=html||'<div class="empty">没有找到这项功能。<button data-filter="0">查看全部</button></div>';
+}
+function article(){
+ const {group,label,gate,bits,ref,id}=cur;
+ const links=ref.map(r=>{
+  const [,kind,title,href]=refs[r];
+  return '<a target="_blank" rel="noopener" href="'+href+'">'+(kind.includes('图')?'配图 · ':'')+title+' ↗</a>';
+ }).join('');
+ const related=lessons.filter(l=>l.group===group&&l.id!==id);
+ $('#entry').innerHTML='<h1>'+label+'</h1><p class="route">'+gate+'</p>'+
+  (cur.change?'<p class="change"><strong>终测更新</strong> '+cur.change+'</p>':'')+
+  '<dl>'+bits.map(([t,s])=>'<div><dt>'+t+'</dt><dd>'+s+'</dd></div>').join('')+'</dl>'+
+  '<section id="gallery" aria-label="游戏截图"></section>'+
+  '<div class="sources"><strong>官方资料</strong>'+links+'</div>'+
+  '<div class="related"><strong>'+group+'</strong>'+related.map(l=>'<a href="#'+l.id+'">'+l.label+'</a>').join('')+'</div>';
+ gallery(0);
+}
+function render(){
+ if($('#zoom').open)$('#zoom').close();
+ const id=location.hash.slice(1), launch=id==='launch';
+ cur=byId.get(id);
+ const home=!launch&&!cur;
+ $('#home').hidden=!home;
+ $('#detail').hidden=home;
+ $('#launchPage').hidden=!launch;
+ $('#entry').hidden=!cur;
+ document.title=(home?'全部功能指引':launch?'公测日程':cur.label)+' · 七界梦谭';
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(a.hash===(home?'#all':location.hash))a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ });
+ if(home)directory();
+ else {
+  $('#version').textContent=launch?'官方公告 · 2026.12.29':cur.group+'  /  三测资料 · 公测前参考';
+  if(cur)article();
+ }
+ window.scrollTo(0,home?savedY:0);
 }
 function gallery(index){
  picIndex=index;
- const [img,title]=cur.pics[index],menu=img==='tips2',spots=menu?menus:img==='tips1'?hud:null;
+ const [img,title]=cur.pics[index],menu=cur.id==='menu'&&img==='tips2',spots=menu?menus:cur.id==='start'&&img==='tips1'?hud:null;
  const chips=cur.pics.length>1?cur.pics.map((p,j)=>'<button data-pic="'+j+'" aria-pressed="'+(j===index)+'">'+p[1].split(' · ')[0]+'</button>').join(''):'';
  let overlay='',panel='';
  if(spots){
@@ -53,7 +94,7 @@ function gallery(index){
  $('#gallery').innerHTML='<div class="row controls">'+chips+'<button id="enlarge" aria-label="放大本张游戏截图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>查看大图</button></div>'+
  '<div class="visual '+(menu?'menu':spots?'hud':'normal')+'"><div class="stage"><div class="art"><img src="'+url(img)+'" alt="'+title+'" '+(spots?'width="'+(menu?652:1080)+'" height="'+(menu?1048:592)+'"':'')+'>'+overlay+'</div></div>'+panel+'</div>'+
  (!spots?'<div class="caption"><span>'+pad(index+1)+' / '+pad(cur.pics.length)+'</span>'+title+'</div>':'');
- if(spots)highlight(spots[menu?5:1][0]);
+ if(spots)highlight(spots[menu?0:1][0]);
 }
 function highlight(name){
  const spots=cur.id==='menu'?menus:hud;
@@ -61,26 +102,6 @@ function highlight(name){
  const [title,key,desc,id]=active;
  document.querySelectorAll('[data-area]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.area===title)));
  $('#note').innerHTML='<h3>'+title+(key?'<kbd>'+key+'</kbd>':'')+'</h3><p>'+desc+'</p>'+link(id);
-}
-function closeToc(){
- if($('#drawer').open)$('#drawer').close();
- $('#rail').append($('#toc'));
-}
-function openToc(){
- $('#drawer').append($('#toc'));$('#drawer').showModal();$('#hide').focus();
-}
-function render(scroll){
- const id=location.hash.slice(1);
- cur=lessons.find(l=>l.id===id)||lessons[0];
- closeToc();$('#find').value='';directory();
- $('#lesson').innerHTML=step(lessons.indexOf(cur));gallery(0);
- $('#current').textContent=num(cur)+' / 30　'+cur.group;
- document.title=cur.label+' · 七界梦谭系统图鉴';
- if(scroll){
-  if(id){$('#lesson h2').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'})}
-  else window.scrollTo(0,0);
-  $('#toc').scrollTop=0;
- }
 }
 function zoom(){
  const [img,title]=cur.pics[picIndex];
@@ -92,20 +113,31 @@ function scale(){
  $('#scale').textContent=wide?'适应屏幕':'放大';
  $('.full').scrollTo(0,0);
 }
-$('#find').oninput=directory;$('#show').onclick=openToc;$('#hide').onclick=closeToc;
-$('#drawer').onclose=()=>$('#rail').append($('#toc'));
-$('#exit').onclick=()=>$('#zoom').close();$('#scale').onclick=scale;$('#big').onclick=scale;
+
+$('#find').oninput=()=>{category='';directory()};
+$('#exit').onclick=()=>$('#zoom').close();
+$('#scale').onclick=scale;
+$('#big').onclick=scale;
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a,dialog');
- if(b?.tagName==='A'&&b.getAttribute('href').startsWith('#')&&!e.ctrlKey&&!e.metaKey){
-  closeToc();
-  if(location.hash===b.hash){e.preventDefault();render(true)}
+ if(b?.tagName==='A'&&b.getAttribute('href').startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+  if(!$('#home').hidden)savedY=window.scrollY;
+  if(b.hash==='#all'&&!b.classList.contains('return')){
+   category='';savedY=0;$('#find').value='';
+  }
+  if(location.hash===b.hash){e.preventDefault();render()}
+ }
+ if(b?.dataset.filter!==undefined){
+  category=groups[Number(b.dataset.filter)-1]||'';
+  $('#find').value='';
+  directory();
+  $('#filters [aria-pressed=true]').focus({preventScroll:true});
  }
  if(b?.dataset.pic!==undefined)gallery(+b.dataset.pic);
  if(b?.dataset.area)highlight(b.dataset.area);
  if(e.target.matches('dialog'))e.target.close();
  if(b?.id==='enlarge'||e.target.matches('.art img'))zoom();
 });
-window.addEventListener('hashchange',()=>render(true));
-window.matchMedia('(max-width: 860px)').addEventListener('change',closeToc);
-render(!!location.hash);
+history.scrollRestoration='manual';
+window.addEventListener('hashchange',render);
+render();

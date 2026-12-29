@@ -3,43 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>七界梦谭 · 系统图鉴｜PVE 新手指南</title>
-<meta name="description" content="对照三测截图，逐项认识七界梦谭的主菜单、职业、化形、副本、养成和探索。附司契技能、单人路线与 PVP 风险提示。">
-<link rel="stylesheet" href="./atlas.css">
-<script defer src="./system-data.js"></script>
-<script defer src="./atlas.js"></script>
+<title>七界梦谭 · 全部功能指引</title>
+<meta name="description" content="查七界梦谭公测日程、主菜单、流派、组队副本、装备和探索。三测官方图文按功能整理，附入口和来源。">
+<link rel="stylesheet" href="./atlas.css?v=20261229">
+<script defer src="./system-data.js?v=20261229"></script>
+<script defer src="./atlas.js?v=20261229"></script>
 </head>
 <body>
 <header><div class="wrap head">
-<a class="brand" href="./" aria-label="七界梦谭资料站首页"><svg viewBox="0 0 52 52" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="26" cy="26" r="22"/><path d="M4 31 16 19l10 14 7-9 14 10M10 38l14-25 16 27M5 33q12 6 22 5t18-4M18 42h15"/><circle cx="34" cy="14" r="4" fill="currentColor" stroke="none"/></svg>七界梦谭<span>资料站</span></a>
-<nav aria-label="资料站"><a href="./" aria-current="page">系统图鉴</a><a href="./siqi/">司契连招</a><a href="./guide/">进阶手册</a><a href="./damage/">伤害实测</a><a href="./downloads/">离线下载</a></nav>
-</div></header>
-<section class="hero"><div class="wrap banner">
-<div class="intro"><div class="eyebrow"><i></i>PVE 新手指南<span></span>六章 · 三十讲</div>
-<h1>从零读懂七界梦谭</h1>
-<p>在七界，你可以独自探索、捕捉精怪，也可以和队友一起挑战首领。跟主线解锁能力，打副本拿装备，再用灵气提升境界，去挑战更难的敌人。</p></div>
-<a class="credit" href="https://www.taptap.cn/moment/857952257151337824" target="_blank" rel="noopener">配图 · 野区有四妙 ↗</a>
-</div></section>
-<div class="path"><nav class="wrap route" aria-label="新手打怪路线">
-<a href="#daily"><svg viewBox="0 0 32 32"><path d="m3 7 9-4 9 4 8-4v22l-8 4-9-4-9 4Z M12 3v22M21 7v22M6 17l6-4 9 5 5-6"/></svg><span>跟主线<small>解锁玩法</small></span></a>
-<a href="#school"><svg viewBox="0 0 32 32"><path d="M10 18 23 5l6-2-2 6-13 13ZM6 15l11 11M5 28l7-7M3 25l4 4M17 7l-4 4M22 16l-4 4"/></svg><span>选流派<small>学会出招</small></span></a>
-<a href="#form"><svg viewBox="0 0 32 32"><path d="M16 29C4 27 3 19 2 12c5 1 7 2 9 4M16 29c12-2 13-10 14-17-5 1-7 2-9 4M16 29Q4 18 16 3q12 15 0 26ZM16 15v14"/></svg><span>配化形<small>借精怪之力</small></span></a>
-<a href="#dungeon"><svg viewBox="0 0 32 32"><path d="M2 13Q11 10 16 4q5 6 14 9ZM16 1v3M5 16h22M7 16v11m18-11v11M12 27v-8h8v8M3 28h26M2 9l2 3M30 9l-2 3"/></svg><span>打副本<small>组队拿装备</small></span></a>
-<a href="#realm"><svg viewBox="0 0 32 32"><path d="m16 2-9 13 9 14 9-14ZM16 2v27M7 15h18M10 5 2 15l8 11M22 5l8 10-8 11"/></svg><span>升境界<small>解锁新挑战</small></span></a>
-</nav></div>
-<main class="wrap" id="reader">
-<div id="rail"><aside id="toc" aria-label="系统目录">
-<div class="row"><h2>系统目录</h2><span class="count">共 30 讲</span><button class="close" id="hide" aria-label="收起目录">×</button></div>
-<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="查系统、材料或玩法" aria-label="搜索系统"></label>
-<div id="groups"></div>
-<div class="short"><a href="#solo">一个人怎么玩？<b>↗</b></a><a href="#conflict">哪些地方会被人打？<b>↗</b></a></div>
-</aside></div>
-<div class="reading">
-<div class="mobile"><button id="show">☰　目录与搜索</button><span id="current"></span></div>
-<article id="lesson"><noscript>开启 JavaScript 后可使用交互图鉴。也可直接查看 <a href="./siqi.png">司契图解</a>。</noscript></article>
+<a class="brand" href="#all" aria-label="七界梦谭资料站首页"><svg viewBox="0 0 52 52" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="26" cy="26" r="22"/><path d="M4 31 16 19l10 14 7-9 14 10M10 38l14-25 16 27M5 33q12 6 22 5t18-4M18 42h15"/><circle cx="34" cy="14" r="4" fill="currentColor" stroke="none"/></svg>七界梦谭<span>资料站</span></a>
+<nav aria-label="功能导航">
+<a href="#all">全部功能</a><a href="#menu">主菜单图解</a><a href="#launch">公测日程</a>
+</nav></div></header>
+<main>
+<div id="home">
+<section class="hero">
+<div class="wrap">
+<h1>全部功能指引</h1>
+<div class="search">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="find" aria-label="搜索功能、玩法、材料或按键" placeholder="搜功能、玩法、材料或按键" autocomplete="off">
+</div>
+<div class="quick">常用<a href="#school">司契</a><a href="#dungeon">组队副本</a><a href="#forge">装备继承</a><a href="#training">材料查询</a></div>
+</div>
+</section>
+<div class="wrap">
+<a href="#launch" class="schedule">
+<strong>公测日程 <small>2027 年 1 月</small></strong>
+<span><b>1.2 10:00 – 1.5 14:00</b>选服抢名</span><span><b>1.6</b>预下载、预捏脸</span>
+<span><b>1.8</b>全平台公测</span><span><b>1.9 10:00</b>预留昵称释放</span>
+<em>查看规则 ›</em>
+</a>
+<div class="toolbar row"><div id="filters" role="group" aria-label="功能分类"></div><small>三测资料 · 电脑键位</small></div>
+<div id="results" aria-live="polite"></div>
+<noscript>请启用 JavaScript 查看图文目录。<a href="./atlas/notice.jpg">查看抢名公告原图</a></noscript>
+</div>
+</div>
+<div id="detail" class="wrap" hidden>
+<div class="crumb row"><a class="return" href="#all">‹ 返回目录</a><span id="version"></span></div>
+<article id="entry" hidden></article>
+<article id="launchPage" hidden>
+<h1>公测日程</h1>
+<p class="route">2027 年 1 月 · 北京时间</p>
+<div class="dates">
+<section><h2>1 月 2 日 10:00 至 1 月 5 日 14:00</h2><h3>预选区服、抢注昵称</h3>
+<p>用微信扫描<a href="./atlas/notice.jpg" target="_blank" rel="noopener">官方抢名长图中的二维码 ↗</a>，进入「七界梦谭助手-抢仙名」。每个账号限选一个区服，昵称为 2 至 7 个汉字，同服唯一。<strong>提交后不能修改或删除。</strong></p>
+<p>区服分批开放。抢注成功的玩家在对应区服排队时可进入优先队列。抢注名额用完后，公测仍有机会进入该服。</p>
+<details><summary>公告提到的区服</summary>苍梧云起、双月照夜、东有若木、昆山凤泣、妖夜未央、万物知天、狐仙借月、白泽知世、巫山听雨、骨咒生花等。开放批次见活动页面。</details>
+</section>
+<section><h2>1 月 6 日</h2><h3>预下载、预捏脸</h3>
+<p>未抢名也能预捏脸。已抢名的玩家用抢注手机号登录，选择带「预约」标记的区服。</p></section>
+<section><h2>1 月 8 日</h2><h3>PC、iOS、安卓、鸿蒙同步公测</h3>
+<p>用抢注手机号登录，在预约区服创建的<strong>第一个角色</strong>到达叱罗诡市起名时，选择预留昵称。选择其他名字会立即释放预留名。完成抢名并起名后，到主界面「活动」领取头饰「小黄讨封」。</p>
+<p>全平台预约突破 2,000 万，纪念时装「拾异」上线即送。</p></section>
+<section><h2>1 月 9 日 10:00</h2><h3>昵称保留截止</h3><p>尚未使用的预留昵称会被释放。</p></section>
+</div>
+<div class="sources"><strong>官方公告</strong>
+<a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/886932760864752765?group_id=750070">12.29 抢名与预下载 ↗</a>
+<a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/884750349473153842?group_id=750070">12.23 预约奖励 ↗</a>
+<a target="_blank" rel="noopener" href="https://www.taptap.cn/moment/884377484596872846?group_id=750070">12.22 公测定档 ↗</a></div>
+</article>
 </div>
 </main>
-<footer><div class="wrap row"><span>七界梦谭 · 非官方 PVE 资料站　｜　三测图文与 12 月公开资料，正式服以游戏内说明为准。</span><a href="#">回到顶部 ↑</a></div></footer>
-<dialog id="drawer" aria-label="系统目录"></dialog>
+<footer><div class="wrap row"><span>七界梦谭 · 非官方资料站　更新于 2026.12.29</span><a href="#all" class="return">全部功能 ↑</a></div></footer>
 <dialog id="zoom" aria-label="查看大图"><div class="row"><span id="subtitle"></span><button id="scale">放大</button><button class="close" id="exit" aria-label="关闭大图">×</button></div><div class="full"><img id="big" alt=""></div></dialog>
 </body></html>
