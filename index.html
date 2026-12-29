@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七界梦谭 · 系统图鉴｜PVE 新手指南</title>
+<meta name="description" content="对照三测截图，逐项认识七界梦谭的主菜单、职业、化形、副本、养成和探索。附司契技能、单人路线与 PVP 风险提示。">
+<link rel="stylesheet" href="./atlas.css">
+<script defer src="./system-data.js"></script>
+<script defer src="./atlas.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="./" aria-label="七界梦谭资料站首页"><svg viewBox="0 0 52 52" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="26" cy="26" r="22"/><path d="M4 31 16 19l10 14 7-9 14 10M10 38l14-25 16 27M5 33q12 6 22 5t18-4M18 42h15"/><circle cx="34" cy="14" r="4" fill="currentColor" stroke="none"/></svg>七界梦谭<span>资料站</span></a>
+<nav aria-label="资料站"><a href="./" aria-current="page">系统图鉴</a><a href="./siqi/">司契连招</a><a href="./guide/">进阶手册</a><a href="./damage/">伤害实测</a><a href="./downloads/">离线下载</a></nav>
+</div></header>
+<section class="hero"><div class="wrap banner">
+<div class="intro"><div class="eyebrow"><i></i>PVE 新手指南<span></span>六章 · 三十讲</div>
+<h1>从零读懂七界梦谭</h1>
+<p>在七界，你可以独自探索、捕捉精怪，也可以和队友一起挑战首领。跟主线解锁能力，打副本拿装备，再用灵气提升境界，去挑战更难的敌人。</p></div>
+<a class="credit" href="https://www.taptap.cn/moment/857952257151337824" target="_blank" rel="noopener">配图 · 野区有四妙 ↗</a>
+</div></section>
+<div class="path"><nav class="wrap route" aria-label="新手打怪路线">
+<a href="#daily"><svg viewBox="0 0 32 32"><path d="m3 7 9-4 9 4 8-4v22l-8 4-9-4-9 4Z M12 3v22M21 7v22M6 17l6-4 9 5 5-6"/></svg><span>跟主线<small>解锁玩法</small></span></a>
+<a href="#school"><svg viewBox="0 0 32 32"><path d="M10 18 23 5l6-2-2 6-13 13ZM6 15l11 11M5 28l7-7M3 25l4 4M17 7l-4 4M22 16l-4 4"/></svg><span>选流派<small>学会出招</small></span></a>
+<a href="#form"><svg viewBox="0 0 32 32"><path d="M16 29C4 27 3 19 2 12c5 1 7 2 9 4M16 29c12-2 13-10 14-17-5 1-7 2-9 4M16 29Q4 18 16 3q12 15 0 26ZM16 15v14"/></svg><span>配化形<small>借精怪之力</small></span></a>
+<a href="#dungeon"><svg viewBox="0 0 32 32"><path d="M2 13Q11 10 16 4q5 6 14 9ZM16 1v3M5 16h22M7 16v11m18-11v11M12 27v-8h8v8M3 28h26M2 9l2 3M30 9l-2 3"/></svg><span>打副本<small>组队拿装备</small></span></a>
+<a href="#realm"><svg viewBox="0 0 32 32"><path d="m16 2-9 13 9 14 9-14ZM16 2v27M7 15h18M10 5 2 15l8 11M22 5l8 10-8 11"/></svg><span>升境界<small>解锁新挑战</small></span></a>
+</nav></div>
+<main class="wrap" id="reader">
+<div id="rail"><aside id="toc" aria-label="系统目录">
+<div class="row"><h2>系统目录</h2><span class="count">共 30 讲</span><button class="close" id="hide" aria-label="收起目录">×</button></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="查系统、材料或玩法" aria-label="搜索系统"></label>
+<div id="groups"></div>
+<div class="short"><a href="#solo">一个人怎么玩？<b>↗</b></a><a href="#conflict">哪些地方会被人打？<b>↗</b></a></div>
+</aside></div>
+<div class="reading">
+<div class="mobile"><button id="show">☰　目录与搜索</button><span id="current"></span></div>
+<article id="lesson"><noscript>开启 JavaScript 后可使用交互图鉴。也可直接查看 <a href="./siqi.png">司契图解</a>。</noscript></article>
+</div>
+</main>
+<footer><div class="wrap row"><span>七界梦谭 · 非官方 PVE 资料站　｜　三测图文与 12 月公开资料，正式服以游戏内说明为准。</span><a href="#">回到顶部 ↑</a></div></footer>
+<dialog id="drawer" aria-label="系统目录"></dialog>
+<dialog id="zoom" aria-label="查看大图"><div class="row"><span id="subtitle"></span><button id="scale">放大</button><button class="close" id="exit" aria-label="关闭大图">×</button></div><div class="full"><img id="big" alt=""></div></dialog>
+</body></html>

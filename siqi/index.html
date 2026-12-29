@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七界梦谭 · 司契诛邪｜按图学连招</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda8d;--faint:#c2c6c1;--jade:#86e1cd;--ink:#131819;--paper:#1c2324;--line:#364142;--sprite:url(../icons.jpg)}
+body{margin:0;color:#f8f6ec;background:#0c1012;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.55}
+main{width:min(780px,100%);margin:0 auto}
+a{color:var(--jade);text-underline-offset:.25em}
+b,strong{font-weight:700}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+#poster{background:var(--ink);container-type:inline-size}
+.battle{position:relative;background:#0f1516}
+.battle>img{display:block;width:100%;height:auto}
+.flag{position:absolute;top:0;left:0;padding:2.5cqw 10cqw 4cqw 3.4cqw;background:radial-gradient(ellipse at 32% 28%,#081111ee 0,#081111c7 43%,transparent 73%);line-height:1.1}
+.flag small{color:var(--gold);font-size:2.4cqw;letter-spacing:.11em}
+h1{font:700 6.4cqw/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.06em}
+.frame{position:absolute;inset:63.6% 59.7% 22.5% 28.7%;border:2px solid #ffe4a0;border-radius:4px;box-shadow:0 0 0 1px #0007}
+.frame:before{content:"";position:absolute;right:100%;top:50%;width:4cqw;height:2px;background:#ffe4a0}
+.call{position:absolute;left:1.9%;top:70.5%;transform:translateY(-50%);background:#101715ed;border-left:.38cqw solid var(--gold);width:23.1%;padding:1cqw 0 1.15cqw 1.6cqw;color:#fff4d6;font-size:2.5cqw;font-weight:600;line-height:1.55;white-space:nowrap}
+.call b{color:var(--gold)}
+.bar{background:linear-gradient(115deg,#27302c,#171c1b);display:grid;grid-template-columns:repeat(6,1fr);padding:2.4cqw 2.4cqw 2.15cqw;gap:0;box-shadow:inset 0 1px #6a6249,inset 0 -1px #4f4b39}
+.bar>div{display:grid;gap:1cqw;justify-items:center}
+.icon{display:block;position:relative;width:8.95cqw;aspect-ratio:1;background:var(--sprite) var(--x) 93.36% /1990.7% auto no-repeat;box-shadow:0 0 0 1px #f4d29377,0 1px 5px #0006;border-radius:1cqw}
+.bar strong{font-size:3.05cqw;font-weight:600;line-height:1.3}
+.bar i{font:700 3.25cqw/1 Arial,"Noto Sans CJK SC",sans-serif;color:var(--gold);margin-right:.72cqw}
+.bar div:last-child i{font-size:2.65cqw}
+.moves{padding:.5cqw 3.8cqw 1cqw}
+.move{display:grid;grid-template-columns:6cqw 22cqw minmax(0,1fr);gap:1.1cqw;align-items:center;padding:1.48cqw 0;font-size:2.94cqw;line-height:1.44}
+.move+.move{border-top:1px solid #34403c}
+.move .key{font:700 3.8cqw/1.25 Arial,"Noto Sans CJK SC",sans-serif;color:var(--gold)}
+.move:last-child .key{font-size:2.75cqw}
+.value{font-size:2.76cqw;color:var(--jade);font-weight:600}
+.value.cost{color:#ffcb90}
+.value.plain{color:var(--faint)}
+.foot{border-top:1px solid #444d44;color:#c2c7c3;font-size:2.23cqw;text-align:center;padding:1.7cqw .8cqw 1.9cqw;line-height:1.25;background:#1a2221}
+@container(max-width:540px){
+ .call{font-size:2.6cqw}
+ .frame{border-width:1px}
+ .bar strong{font-size:3.27cqw}
+ .bar i{display:block;font-size:3.9cqw;text-align:center;margin:0 0 1cqw;line-height:1}
+ .bar div:last-child i{font-size:3.5cqw;line-height:1.11}
+ .move{grid-template-columns:9cqw 23cqw minmax(0,1fr);font-size:max(14px,3.55cqw);padding:2.3cqw 0}
+ .move .key{font-size:5.2cqw}
+ .move:last-child .key{font-size:3.9cqw}
+ .value{font-size:max(12px,3.2cqw)}
+ .foot{font-size:12px;padding:2.6cqw 4cqw;line-height:1.6}
+}
+</style>
+<div style="background:#13211f;color:#f8eaca;padding:9px 16px;display:flex;justify-content:space-between;font:15px/1.6 sans-serif"><a style="color:inherit" href="../">七界梦谭 · 资料首页</a><a style="color:#a7e6d5" href="../download/siqi.html" download="司契图解.html">下载离线版</a></div><main>
+<section id="poster" aria-label="司契五个技能和普攻">
+ <figure class="battle">
+  <img src="../battle.jpg" width="1080" height="520" alt="诡命轮回实战，角色站在金色法阵里。框内依次能看到符印标记、3 技能可连续攻击和 4 技能伤害提升。">
+  <header class="flag"><small>七界梦谭 · PVE</small><h1>司契 · 诛邪</h1></header>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="call">符印标记<br><b>3</b> 可连续攻击<br><b>4</b> 伤害提升</div>
+ </figure>
+ <div class="bar"><div><span class="icon" aria-hidden="true" style="--x:63.346%"></span><strong><i>1</i>挂符</strong></div><div><span class="icon" aria-hidden="true" style="--x:69.680%"></span><strong><i>2</i>续符</strong></div><div><span class="icon" aria-hidden="true" style="--x:76.015%"></span><strong><i>3</i>叠伤</strong></div><div><span class="icon" aria-hidden="true" style="--x:82.349%"></span><strong><i>4</i>爆发</strong></div><div><span class="icon" aria-hidden="true" style="--x:88.684%"></span><strong><i>5</i>开阵</strong></div><div><span class="icon" aria-hidden="true" style="--x:95.018%"></span><strong><i>左键</i>普攻</strong></div></div>
+ <div class="moves"><div class="move"><span class="key">1</span><span class="value ">能量 +8</span><span>给怪贴符，造成真实伤害和持续伤害。</span></div><div class="move"><span class="key">2</span><span class="value ">能量 +12</span><span>远程打带符的怪，延长符印并追加伤害。</span></div><div class="move"><span class="key">3</span><span class="value cost">消耗 2 道心</span><span>范围攻击，给 4 叠 1 层增伤，最多 6 层。</span></div><div class="move"><span class="key">4</span><span class="value cost">消耗 50 能量</span><span>大范围伤害，打出会心能回 1 点道心。</span></div><div class="move"><span class="key">5</span><span class="value plain">不耗能量</span><span>先打身边一圈，开阵 6 秒。阵内强化 3 和 4。</span></div><div class="move"><span class="key">左键</span><span class="value plain">无消耗</span><span>第三段打中带符的怪，能续符并追加伤害。</span></div></div>
+ <div class="foot">三测官方实战与图标　·　用途为记忆简称　·　数值据 12 月攻略，公测待核</div>
+</section>
+<style>
+.tactics,.detail,.sources{padding:24px clamp(14px,4.2vw,32px);border-top:1px solid var(--line);background:#151c1e}
+h2{font-size:clamp(20px,4.1vw,26px);font-family:"Noto Serif CJK SC",serif;color:#fff4db;line-height:1.45}
+h3{font-size:1.1em;color:var(--gold)}
+.tactics .basis,.detail>p,.sources small{color:#c6ccc9;font-size:15px;line-height:1.75;margin:8px 0}
+#loop{margin:18px 0 0;padding:0;list-style:none}
+#loop li{position:relative;padding-left:22px;border-left:1px solid #977946;margin:0 6px;padding-bottom:22px}
+#loop li:last-child{border-color:transparent;padding-bottom:0}
+#loop li:before{content:"";position:absolute;left:-5px;top:7px;background:var(--gold);width:9px;height:9px;transform:rotate(45deg)}
+#loop li:first-child:after{position:absolute;top:0;left:-1px;height:5px;width:1px;background:#151c1e;content:""}
+#loop h3{line-height:1.3}
+#loop p{color:#cbd2cf;font-size:16px}
+#loop strong{display:block;color:white;margin:.4em 0;line-height:1.55;font-size:17px}
+.alternate,.critical{margin-top:19px;border-radius:8px;background:#223431;padding:15px 18px;font-size:16px;line-height:1.7}
+.alternate b,.critical b{color:var(--jade)}
+.alternate p{margin:3px 0 0}
+.detail{background:#121819}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:17px 0 12px}
+button{color:inherit;font:inherit;cursor:pointer;background:#232d2a;border:1px solid #425151;border-radius:8px;padding:.65rem .06em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:16px;gap:.22em;line-height:1.4}
+button .icon{width:37px;border-radius:5px}
+button[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:#423622;box-shadow:inset 0 -3px var(--gold)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #fef2c0;outline-offset:3px}
+#tips{background:#1d2525;border-radius:9px;padding:17px 19px}
+#tips p{font-size:16px;margin-top:8px}
+#tips b{color:var(--jade)}
+#tips small{display:block;color:var(--faint);margin-top:8px}
+.sources details+details{border-top:1px solid #384341;margin-top:8px}
+.sources summary{font-weight:600;cursor:pointer;padding:12px 0;color:var(--gold)}
+.sources ol{padding-left:1.28em}
+.sources li{margin:10px 0}
+.sources small{display:block;margin:0 0 8px}
+.sources img{width:100%;height:auto;margin:9px 0;display:block}
+.sources .caveat{font-size:15px;color:var(--faint)}
+.footline{color:#a7b3af;font-size:14px;padding-top:12px}
+#postcue{font-size:16px;color:#c5cfca}
+@media(max-width:580px){.choices{grid-template-columns:repeat(3,1fr)}.choices button{font-size:15px}.choices .icon{width:29px}#loop p,#tips p{font-size:15px}}
+@media(max-width:350px){.choices button .icon{width:23px}.choices button{font-size:14px}.choices{gap:5px}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}#poster{break-after:page}.choices{display:none}.sources{break-before:page}.tactics,.detail,.sources{break-inside:avoid}a{text-decoration:none}#tips p{break-inside:avoid}}
+</style>
+<section class="tactics">
+<h2>打一轮首领，先看符，再看阵</h2>
+<p class="basis">地面战斗用「流派 → 司契 → 诛邪」。下面是按技能效果排的练习顺序，最优打法还要等实测。</p>
+<ol id="loop"><li><h3>首领起手</h3><strong>1 挂符 → 2 续符 → 左键打到第三段</strong><p>打同一只怪。2 恢复就再用，符断了补 1。等技能时继续普攻。</p></li><li><h3>准备爆发</h3><strong>有 2 点道心就用普通 3 → 看 4 能否释放</strong><p>3 每次给 4 叠一层。6 层只是上限，首领马上要转阶段时先把能打的伤害打出去。</p></li><li><h3>站阵爆发</h3><strong>5 开阵 → 人站阵里 → 强化 3 中穿插强化 4</strong><p>4 可用且接下来能安全站定时再开。强化 4 不打断其他技能。出了阵就回到补符、回能。</p></li></ol>
+<div class="alternate"><b>换成一群小怪</b><p>1 标记精英 → 2 → 怪聚齐用普通 3、4。按资源放范围技。小怪快死了就把 5 留给下一批，省掉空阵时间。</p></div>
+</section>
+<section class="detail">
+<h2>咒化后，同一个键会变招</h2>
+<p>打带符的怪有机会在 3 秒内触发强化 3。会心时，这次触发的概率翻倍。5 的法阵也能强化 3 和 4。</p>
+<div class="choices" aria-label="查看某一招的细节"><button type="button" aria-pressed="false"><span class="icon" aria-hidden="true" style="--x:63.346%"></span><span>1 挂符</span></button><button type="button" aria-pressed="false"><span class="icon" aria-hidden="true" style="--x:69.680%"></span><span>2 续符</span></button><button type="button" aria-pressed="true"><span class="icon" aria-hidden="true" style="--x:76.015%"></span><span>3 叠伤</span></button><button type="button" aria-pressed="false"><span class="icon" aria-hidden="true" style="--x:82.349%"></span><span>4 爆发</span></button><button type="button" aria-pressed="false"><span class="icon" aria-hidden="true" style="--x:88.684%"></span><span>5 开阵</span></button><button type="button" aria-pressed="false"><span class="icon" aria-hidden="true" style="--x:95.018%"></span><span>左键 普攻</span></button></div>
+<article id="tips" aria-live="polite" aria-atomic="true"><h3>1 挂符</h3><p>无消耗。打带符的目标才有后续联动，刚换目标时先看符印。没符先挂，印记还在就交给 2 或普攻第三段延长。</p><h3>2 续符</h3><p>无消耗。咒化 2 变成圆形群攻，第三段能续符，打出会心能让 5 的冷却缩短 1 秒。刚上符就接 2。等 2 恢复时，用左键把普攻打到第三段。</p><h3>3 叠伤</h3><p>咒化 3 改为贴符直伤，会心回 10 能量。攻略写到放出咒化 3 后不能再触发咒化 2，持续多久还不清楚。道心足够时用普通 3 给 4 加伤。看到可连攻提示就留意短暂的变招机会。</p><h3>4 爆发</h3><p>咒化 4 可与其他技能同时释放，不会打断正在施放的招式。强化后的消耗没有单独列明。先看图标能否使用。开阵后，试着在打强化 3 的同时穿插强化 4。</p><h3>5 开阵</h3><p>效果分两段。第二段是否需要再按一次，按游戏提示确认。官方介绍过纸人共吟，尚未确认绑定哪个键。选能站稳的位置开阵，首领快跳走就缓一下。地上有危险先躲。</p><h3>左键 普攻</h3><p>三测 PC 默认鼠标左键。没有找到普攻固定回能值，练习时只把它当作续符和补伤手段。在等技能时把一轮普攻打完。有危险就先闪避。</p></article>
+<div class="critical"><b>为什么按完 1、2 还放不出 4？</b><p>道心供普通 3 使用，司契能量供普通 4 使用。两者分别记录。只算 1 和 2 的一次回能，从 0 到 20，距离普通 4 的 50 点还差 30。</p></div>
+</section>
+<section class="sources">
+<h2>对照原图</h2>
+<p id="postcue">官方说明过金符追踪、概率瞬发连攻和纸人共同施法。图中能看到增益提示，技能消耗、层数和时长来自测试期攻略。</p>
+<details><summary>看两张完整的三测截图</summary>
+<figure><img id="scenePic" alt="诡命轮回实战全图"><figcaption>角色左边看符印和 3、4 技能提示，右下金条是能量。这里的计时是截图时的剩余时长。</figcaption></figure>
+<figure><img id="sourcePic" alt="官方化形选择画面，底部右侧是金色技能栏"><figcaption>只看右下，顺序是 1、2、3、4、5、鼠标左键。4 在这帧呈灰色。图中没有各技能的说明框。</figcaption></figure>
+</details>
+<details><summary>哪些还得进游戏测</summary><ol><li>五招正式名称、倍率、读条和冷却，符印基础持续时间。</li><li>普通 3 触发咒化 2 的条件，咒化 3 是否同样给 4 叠层，4 如何消耗层数。</li><li>咒化 3、4 的消耗，5 的二段输入方式，出阵再进能否继续强化。</li><li>纸人由哪一招唤出，能跟哪些招，伤害单独结算还是合并。</li></ol></details>
+<details><summary>来源和官方动作演示</summary>
+<p class="caveat">图标和提示来自 10 月官方图。12 月两份攻略写法接近，只按一份证据使用。功能简称用于认键，公测请按当时的诛邪面板校准。</p>
+<ol><li><a href="https://www.taptap.cn/moment/857363410482888996?group_id=750070" target="_blank" rel="noreferrer">三测官方 · 司契流派解析</a><small>锁定追踪、概率瞬发连攻、符灵纸人同频吟唱。</small></li><li><a href="https://www.taptap.cn/moment/857580285217211424" target="_blank" rel="noreferrer">三测官方 · 电脑按键与技能栏</a><small>正文图 3 是按键图，最后一张图的右下角能看到金色技能栏。</small></li><li><a href="https://www.taptap.cn/moment/857590932185286097" target="_blank" rel="noreferrer">实战图 · 诡命轮回</a><small>第 6 张。左下有符印标记、3 技能可连续攻击和 4 技能伤害提升提示。</small></li><li><a href="https://img2-tc.tapimg.com/moment/etag/77e31aa9ecf394831baf6c13e034eea6.png/_tap_ugc.jpg" target="_blank" rel="noreferrer">技能栏原图 · 右下角</a><small>化形选择画面下方，借此辨认图标与位置。截图没有给出专精或各技能说明。</small></li><li><a href="https://img2-tc.tapimg.com/moment/etag/Ficd9tVfggCb0kskCkIc6nf9rX2S_20261009114401.jpg/_tap_ugc.jpg" target="_blank" rel="noreferrer">三测实战截图 · 原图</a><small>图 1 的图片地址。画面里有队友法术，不能从中推算单个技能倍率。</small></li><li><a href="https://www.996.com/news/12521286288982919552.html" target="_blank" rel="noreferrer">12 月 8 日 · 996 技能说明</a><small>普通和咒化效果、消耗、触发关系。文章未附逐招提示框或伤害样本。</small></li><li><a href="https://shouyou.3dmgame.com/gl/646198.html" target="_blank" rel="noreferrer">12 月 15 日 · 3DM 技能说明</a><small>与上一份高度同源，作文字核对。没有第二组独立测试。</small></li><li><a href="https://img2-tc.tapimg.com/moment/etag/99cc2ae2d72ec737b35a1e73db347988.png/_tap_ugc.jpg" target="_blank" rel="noreferrer">三测 PC 默认按键图</a><small>左键普攻，地面数字键对应 1～5。</small></li></ol>
+<p><a href="https://img2-tc.tapimg.com/moment/etag/lqAx6FC1EjybCW1dGiMzojmezB8P_20261008204603.gif/_tap_ugc.gif" rel="noreferrer" target="_blank">追踪符法演示</a>　<a href="https://img2-tc.tapimg.com/moment/etag/llYn4MX2i6o2wM40jbQHzh7jTnWY_20261008204646.gif/_tap_ugc.gif" rel="noreferrer" target="_blank">纸人共吟演示</a></p>
+</details>
+<div class="footline">七界梦谭 · PVE 研究　／　2026-12-22</div>
+</section>
+<script id="data" type="application/json">{"核对日期":"2026-12-22","用法":"流派选择司契，地面 PVE 用诛邪。按键为三测电脑默认键位，简称只为记忆。技能数值来自 12 月同一组攻略，不能视为正式服实测。","资料":[["官1","三测官方 · 司契流派解析","锁定追踪、概率瞬发连攻、符灵纸人同频吟唱。","https://www.taptap.cn/moment/857363410482888996?group_id=750070"],["官2","三测官方 · 电脑按键与技能栏","正文图 3 是按键图，最后一张图的右下角能看到金色技能栏。","https://www.taptap.cn/moment/857580285217211424"],["图1","实战图 · 诡命轮回","第 6 张。左下有符印标记、3 技能可连续攻击和 4 技能伤害提升提示。","https://www.taptap.cn/moment/857590932185286097"],["图2","技能栏原图 · 右下角","化形选择画面下方，借此辨认图标与位置。截图没有给出专精或各技能说明。","https://img2-tc.tapimg.com/moment/etag/77e31aa9ecf394831baf6c13e034eea6.png/_tap_ugc.jpg"],["图3","三测实战截图 · 原图","图 1 的图片地址。画面里有队友法术，不能从中推算单个技能倍率。","https://img2-tc.tapimg.com/moment/etag/Ficd9tVfggCb0kskCkIc6nf9rX2S_20261009114401.jpg/_tap_ugc.jpg"],["文1","12 月 8 日 · 996 技能说明","普通和咒化效果、消耗、触发关系。文章未附逐招提示框或伤害样本。","https://www.996.com/news/12521286288982919552.html"],["文2","12 月 15 日 · 3DM 技能说明","与上一份高度同源，作文字核对。没有第二组独立测试。","https://shouyou.3dmgame.com/gl/646198.html"],["键位","三测 PC 默认按键图","左键普攻，地面数字键对应 1～5。","https://img2-tc.tapimg.com/moment/etag/99cc2ae2d72ec737b35a1e73db347988.png/_tap_ugc.jpg"]],"被动":"攻击带符印的目标，有概率在 3 秒内触发咒化 3。打出会心时，这次触发的概率翻倍。基础概率、计时起点及能否刷新待测。","资源":"道心供普通 3 使用，司契能量供普通 4 使用。两者分别记录。只算 1 和 2 的一次回能，从 0 到 20，距离普通 4 的 50 点还差 30。","技能":[{"键":"1","简称":"挂符","资源":"能量 +8","说明":"给怪贴符，造成真实伤害和持续伤害。","细节":"无消耗。打带符的目标才有后续联动，刚换目标时先看符印。","练习":"没符先挂，印记还在就交给 2 或普攻第三段延长。","来源":["文1","文2"]},{"键":"2","简称":"续符","资源":"能量 +12","说明":"远程打带符的怪，延长符印并追加伤害。","细节":"无消耗。咒化 2 变成圆形群攻，第三段能续符，打出会心能让 5 的冷却缩短 1 秒。","练习":"刚上符就接 2。等 2 恢复时，用左键把普攻打到第三段。","来源":["文1","文2"]},{"键":"3","简称":"叠伤","资源":"消耗 2 道心","说明":"范围攻击，给 4 叠 1 层增伤，最多 6 层。","细节":"咒化 3 改为贴符直伤，会心回 10 能量。攻略写到放出咒化 3 后不能再触发咒化 2，持续多久还不清楚。","练习":"道心足够时用普通 3 给 4 加伤。看到可连攻提示就留意短暂的变招机会。","来源":["文1","文2","图1"]},{"键":"4","简称":"爆发","资源":"消耗 50 能量","说明":"大范围伤害，打出会心能回 1 点道心。","细节":"咒化 4 可与其他技能同时释放，不会打断正在施放的招式。强化后的消耗没有单独列明。","练习":"先看图标能否使用。开阵后，试着在打强化 3 的同时穿插强化 4。","来源":["文1","文2","图1"]},{"键":"5","简称":"开阵","资源":"不耗能量","说明":"先打身边一圈，开阵 6 秒。阵内强化 3 和 4。","细节":"效果分两段。第二段是否需要再按一次，按游戏提示确认。官方介绍过纸人共吟，尚未确认绑定哪个键。","练习":"选能站稳的位置开阵，首领快跳走就缓一下。地上有危险先躲。","来源":["文1","文2","官1"]},{"键":"左键","简称":"普攻","资源":"无消耗","说明":"第三段打中带符的怪，能续符并追加伤害。","细节":"三测 PC 默认鼠标左键。没有找到普攻固定回能值，练习时只把它当作续符和补伤手段。","练习":"在等技能时把一轮普攻打完。有危险就先闪避。","来源":["键位","文1","文2"]}],"练习":[["首领起手","1 挂符 → 2 续符 → 左键打到第三段","打同一只怪。2 恢复就再用，符断了补 1。等技能时继续普攻。"],["准备爆发","有 2 点道心就用普通 3 → 看 4 能否释放","3 每次给 4 叠一层。6 层只是上限，首领马上要转阶段时先把能打的伤害打出去。"],["站阵爆发","5 开阵 → 人站阵里 → 强化 3 中穿插强化 4","4 可用且接下来能安全站定时再开。强化 4 不打断其他技能。出了阵就回到补符、回能。"],["清一波怪","1 标记精英 → 2 → 怪聚齐用普通 3、4","按资源放范围技。小怪快死了就把 5 留给下一批，省掉空阵时间。"]],"待核":["五招正式名称、倍率、读条和冷却，符印基础持续时间。","普通 3 触发咒化 2 的条件，咒化 3 是否同样给 4 叠层，4 如何消耗层数。","咒化 3、4 的消耗，5 的二段输入方式，出阵再进能否继续强化。","纸人由哪一招唤出，能跟哪些招，伤害单独结算还是合并。"]}</script>
+<script>
+(()=>{
+const lesson=JSON.parse(document.getElementById('data').textContent)
+document.getElementById('scenePic').src=document.querySelector('.battle img').src
+document.getElementById('sourcePic').src=getComputedStyle(document.documentElement).getPropertyValue('--sprite').trim().replace(/^url\(["']?|["']?\)$/g,'')
+const buttons=Array.from(document.querySelectorAll('.choices button'))
+const card=document.getElementById('tips')
+function make(tag,content,before){
+ const el=document.createElement(tag)
+ if(before){const b=document.createElement('b');b.textContent=before+'　';el.appendChild(b)}
+ el.appendChild(document.createTextNode(content))
+ return el
+}
+function show(i){
+ let s=lesson.技能[i]
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ card.replaceChildren(make('h3',s.键+'　'+s.简称+'　·　'+s.资源),make('p',s.说明),make('p',s.细节,'联动'),make('p',s.练习,'怎么接'))
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)))
+show(2)
+})()
+</script>
+</main>
+</html>
